@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Hidratación - I.E. Eusebio Septimio Mari</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #065f46, #0284c7);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 4px solid #34d399;
+        }
+
+        .icon-header {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            font-style: italic;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 25px 20px;
+        }
+
+        section {
+            background: #1e293b;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            color: #34d399;
+            border-left: 5px solid #0284c7;
+            padding-left: 12px;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            text-align: justify;
+            color: #cbd5e1;
+        }
+
+        /* PLATAFORMA DE INTERCAMBIO ECO-TOKENS */
+        .token-hub {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 2px solid #34d399;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .form-select, .form-input {
+            width: 100%;
+            max-width: 450px;
+            padding: 12px;
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .form-select:focus, .form-input:focus {
+            outline: none;
+            border-color: #34d399;
+            box-shadow: 0 0 8px rgba(52, 211, 153, 0.4);
+        }
+
+        .btn-token {
+            background: linear-gradient(90deg, #059669, #0284c7);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-token:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(52, 211, 153, 0.5);
+        }
+
+        /* DISEÑO DE LA BILLETERA DIGITAL / QR */
+        .qr-display {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 300px;
+            margin: 25px auto 0 auto;
+            color: #0f172a;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .qr-box {
+            width: 150px;
+            height: 150px;
+            margin: 15px auto;
+            background-color: #0f172a;
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        .qr-pattern {
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(45deg, #ffffff 25%, transparent 25%), 
+                linear-gradient(-45deg, #ffffff 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #ffffff 75%), 
+                linear-gradient(-45deg, transparent 75%, #ffffff 75%);
+            background-size: 14px 14px;
+            background-color: #0f172a;
+            border: 3px solid #ffffff;
+        }
+
+        .token-badge {
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: inline-block;
+            margin: 8px 0;
+            border: 1px solid #10b981;
+        }
+
+        .grid-afectados {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        @media (min-width: 600px) {
+            .grid-afectados {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card-afectado {
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .card-afectado h3 {
+            color: #f87171;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background-color: #0f172a;
+            color: #64748b;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            border-top: 1px solid #334155;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="icon-header">🌱💧</div>
+        <h1>Eco-Hidratación ESM</h1>
+        <p>“Transforma tus acciones ecológicas en agua potable para el bienestar de la comunidad eusebista.”</p>
+    </header>
+
+    <div class="container">
+
+        <section id="problematica">
+            <h2>El Desafío del Agua en la Institución</h2>
+            <p>El retiro preventivo de los bebederos en la Institución Educativa Eusebio Septimio Mari por fallas sanitarias dejó a muchos estudiantes sin una fuente gratuita de hidratación. Quienes no traen recipientes desde sus casas o carecen de dinero diario para comprar botellas en la cooperativa se ven gravemente perjudicados.</p>
+            
+            <div class="grid-afectados">
+                <div class="card-afectado">
+                    <h3>⚽ Deshidratación en el Fútbol</h3>
+                    <p>En las intensas prácticas deportivas bajo el clima de Riohacha, los jugadores que se quedan sin agua deben soportar la fatiga por horas al no poder salir a las tiendas exteriores.</p>
+                </div>
+                <div class="card-afectado">
+                    <h3>🧹 El Cuidado del Entorno</h3>
+                    <p>Paralelamente, el colegio necesita el apoyo de todos para mantener las zonas comunes limpias y libres de basura plástica de un solo uso.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="solucion-interactiva">
+            <h2>La Solución Digital: El Banco de Eco-Tokens</h2>
+            <p>¡Este sitio web es la herramienta del cambio! Hemos creado un sistema donde **puedes ganar agua ayudando al colegio**. Realiza una de las tareas ambientales autorizadas en las instalaciones de la escuela, regístrala aquí abajo y la plataforma te otorgará **Eco-Tokens** canjeables instantáneamente en la cooperativa escolar por vasos de agua purificada fría.</p>
+            
+            <div class="token-hub">
+                <p style="margin-bottom: 10px; font-weight: bold; color: #34d399;">1. Ingresa tus datos:</p>
+                <input type="text" id="nombreEstudiante" class="form-input" placeholder="Nombre completo del estudiante" required>
+                
+                <p style="margin-bottom: 10px; font-weight: bold; color: #34d399;">2. Selecciona la acción ecológica que realizaste hoy:</p>
+                <select id="accionEco" class="form-select">
+                    <option value="1">Deposite 3 botellas plásticas en el contenedor de reciclaje (+1 Token)</option>
+                    <option value="2">Ayudé a recoger papeles en el patio después del recreo (+2 Tokens)</option>
+                    <option value="3">Colaboré limpiando la cancha tras el partido de fútbol (+2 Tokens)</option>
+                    <option value="1">Traje mi termo propio para no usar plásticos desechables (+1 Token)</option>
+                </select>
+                
+                <br>
+                <button class="btn-token" onclick="procesarCanje()">Registrar Acción y Generar QR</button>
+                
+                <div id="billeteraContenedor" class="qr-display">
+                    <p style="font-size: 0.8rem; font-weight: bold; color: #065f46; letter-spacing: 1px;">VALE DE AGUA AUTORIZADO</p>
+                    <div class="token-badge" id="balanceTokens">1 TOKEN</div>
+                    <div class="qr-box">
+                        <div class="qr-pattern"></div>
+                    </div>
+                    <p style="font-size: 0.95rem; font-weight: bold; color: #1e3a8a;" id="beneficiario">ESTUDIANTE</p>
+                    <p style="font-size: 0.75rem; color: #64748b; margin-top: 5px; line-height: 1.2;">Muestra esta billetera digital en la cooperativa para reclamar tu hidratación. La acción será verificada por el líder ambiental del salón.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="funcionamiento">
+            <h2>¿Cómo se sostiene este proyecto?</h2>
+            <p>Es un modelo autosostenible basado en la **Economía Circular Escolar**:</p>
+            <ul>
+                <li><strong>El Reciclaje paga el agua:</strong> Todo el plástico y cartón recolectado por los estudiantes en los contenedores se vende a empresas recicladoras locales de Riohacha.</li>
+                <li><strong>Fondo Comunitario:</strong> El dinero recaudado por el reciclaje se destina directamente a financiar el agua purificada de la cooperativa y los vasos biodegradables.</li>
+                <li><strong>Ganancia mutua:</strong> El colegio permanece impecable, se fomenta la cultura ambiental y ningún estudiante vuelve a sufrir por sed en las canchas o los recreos.</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>
+        <p><strong>Plataforma Green-Tech — Proyecto Eco-Hidratación ESM</strong></p>
+        <p>© 2026 Institución Educativa Eusebio Septimio Mari | Riohacha, La Guajira</p>
+    </footer>
+
+    <script>
+        function procesarCanje() {
+            var nombre = document.getElementById('nombreEstudiante').value;
+            var seleccion = document.getElementById('accionEco').value;
+            
+            if(nombre.trim() === "") {
+                alert("Por favor, ingresa tu nombre completo para asignar tus tokens.");
+                return;
+            }
+            
+            // Asignar el texto de tokens según la opción elegida
+            var textoTokens = (seleccion === "1") ? "1 ECO-TOKEN (1 Vaso)" : "2 ECO-TOKENS (2 Vasos)";
+            
+            // Colocar los datos dinámicos en el QR
+            document.getElementById('balanceTokens').innerText = textoTokens;
+            document.getElementById('beneficiario').innerText = nombre.toUpperCase();
+            
+            // Mostrar la billetera virtual en pantalla
+            document.getElementById('billeteraContenedor').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
+
